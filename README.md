@@ -27,13 +27,13 @@ No more pulling drives to figure out which one is which.
 - **Federation** — aggregate drive data from multiple remote BayWatch instances; each remote instance appears as a read-only location in the bay map, with click-to-detail
 - Works on **TrueNAS Scale**, **Unraid**, or any Linux-based Docker host
 
-![Bays page: fleet health gauge, widgets, the chassis map and the selected drive](screenshots/hero.png)
+![Bays page: fleet health gauge, widgets, the chassis map and the selected drive](screenshots/bays.png)
 
-![Widgets: tap one for details; add, remove and drag to reorder](screenshots/widgets.png)
+![Widgets: tap one for details; add, remove and drag to reorder](screenshots/widget-details.png)
 
 ![Chassis map coloured by ZFS pool group](screenshots/zfs-pool-groups.png)
 
-![ZFS vdev topology panel showing pool hierarchy and drive assignments](screenshots/zfs-vdev.png)
+![ZFS vdev topology panel showing pool hierarchy and drive assignments](screenshots/pool-topology.png)
 
 ![Drives: sortable, filterable inventory with bulk edit and export](screenshots/drives.png)
 
@@ -43,7 +43,7 @@ No more pulling drives to figure out which one is which.
 
 ![On a phone: Bays, drive detail and the Edit bay and drive sheet](screenshots/mobile.png)
 
-![Bays page in dark mode](screenshots/dark-mode.png)
+![Bays page in dark mode](screenshots/bays-dark.png)
 
 *Screenshots use the built-in mock API with invented sample data (`npm run dev:mock`).*
 
@@ -177,7 +177,7 @@ http://<host-ip>:8585
 
 ![Place drives: walk the empty bays and match each to a drive by serial](screenshots/place-drives.png)
 
-![Settings: Enclosures tab for managing enclosures and bay arrays](screenshots/settings-enclosures.png)
+![Settings: Enclosures tab for managing enclosures and bay arrays](screenshots/settings/enclosures.png)
 
 ---
 
@@ -205,7 +205,7 @@ Then open `http://localhost:8585`.
 
 Temperature thresholds, log level, Telegram credentials, and warranty warning days are all configured inside the app under **Settings → Notifications**.
 
-![Settings: Notifications tab with Telegram config and temperature thresholds](screenshots/settings-notifications.png)
+![Settings: Notifications tab with Telegram config and temperature thresholds](screenshots/settings/notifications.png)
 
 ---
 
@@ -231,7 +231,7 @@ Press `` ` `` to open the terminal console. Type `help` for a full command list.
 | `logs [level]` | Toggle log level filter |
 | `clear` | Clear console output |
 
-![Terminal console with log level filtering and command interface](screenshots/console.png)
+![Terminal console with log level filtering and command interface](screenshots/log-console.png)
 
 ---
 
@@ -323,7 +323,7 @@ If a rated TBW is set for the drive (in Edit Drive → Rated TBW), and cumulativ
 | 40–59 | Poor |
 | 0–39 | Critical |
 
-![Selected drive panel showing health score, temperature, power-on hours, 30-day I/O and temperature history](screenshots/drive-details.png)
+![Selected drive panel showing health score, temperature, power-on hours, 30-day I/O and temperature history](screenshots/selected-drive.png)
 
 ---
 
@@ -343,7 +343,7 @@ Generate keys under **Settings → API Keys**. The full plaintext key is shown *
 
 **Rate limit:** 120 requests per minute per key prefix. Exceeding this returns `429 Too Many Requests`.
 
-![Settings: API Keys tab for generating and managing API keys](screenshots/settings-api-keys.png)
+![Settings: API Keys tab for generating and managing API keys](screenshots/settings/api-keys.png)
 
 ### Error Responses
 
@@ -662,7 +662,7 @@ The hub polls each target's `/v1/` API at a configurable interval (5, 15, 30, or
 
 Once a target has synced, it appears in the Bays page's location switcher, tagged **Remote**, next to your own computers and shelves. Its bay grid matches the remote enclosure layout and supports the same Health, Temperature and Pool group colouring. Click a drive to open its full details with temperature history (fetched live from the remote instance). Remote drives are read-only and don't count toward your local widgets, health gauge or "Needs attention" list. Click **Sync Now** in Settings → Federation to trigger an immediate poll.
 
-![Settings: Federation tab for managing remote BayWatch instances](screenshots/settings-federation.png)
+![Settings: Federation tab for managing remote BayWatch instances](screenshots/settings/federation.png)
 
 ### Notes
 
