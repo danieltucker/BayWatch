@@ -7,6 +7,9 @@
 // Writes (bay assign/status/label, profiles, config, reports) are kept in memory until restart.
 // Never imported by src/, so it is not part of the production bundle.
 import http from 'node:http'
+import fs from 'node:fs'
+
+const APP_VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 const CLEAR = process.argv.includes('--clear') || process.env.SCENARIO === 'clear'
 let seed = 42
@@ -193,7 +196,7 @@ http.createServer(async (req, res) => {
   }
   const m = (re) => p.match(re)
   let r
-  if (req.method === 'GET' && p === '/health') return send(res, 200, { status: 'ok', version: '2.3.4', mock: true })
+  if (req.method === 'GET' && p === '/health') return send(res, 200, { status: 'ok', version: APP_VERSION, mock: true })
   if (req.method === 'GET' && p === '/enclosures') return send(res, 200, enclosures)
   if (req.method === 'GET' && (r = m(/^\/bays\/array\/(\d+)$/))) return send(res, 200, bays[r[1]] || [])
   if (req.method === 'PUT' && (r = m(/^\/bays\/(\d+)\/assign$/))) {

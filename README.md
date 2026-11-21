@@ -687,6 +687,20 @@ npm test                     # unit tests for the fleet/widget logic (Vitest)
 
 Against a real backend, use `npm run dev` (proxies `/api` to `VITE_API_TARGET`, default `http://localhost:8000`) or `docker compose -f docker-compose.yml -f docker-compose.dev.yml up`.
 
+### Releasing
+
+Pushing a tag that starts with `v` runs the GitHub Actions workflow, which builds the combined image for amd64 and arm64 and pushes it to Docker Hub as `danielgt/baywatch:<version>`.
+
+- A normal tag (`v3.0.0`) also moves `danielgt/baywatch:latest`, which TrueNAS ("Always pull") and Watchtower pick up.
+- A pre-release tag (`v3.0.0-rc.1`) publishes only `danielgt/baywatch:3.0.0-rc.1`, so you can point one install at it and test before anyone gets it.
+
+Checklist:
+
+1. Set the version in `backend/main.py` (two places), `frontend/src/components/shell/AppHeader.jsx` (`APP_VERSION`) and `frontend/package.json` (run `npm version <x.y.z> --no-git-tag-version` in `frontend/` so the lockfile follows)
+2. Move the `[Unreleased]` notes in `CHANGELOG.md` under the new version and date
+3. Commit and merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`
+4. Watch the build under the repo's **Actions** tab; when it's green the image is on Docker Hub
+
 ---
 
 ## Requirements

@@ -4,7 +4,7 @@ All notable changes to BayWatch are documented here. Follows [Keep a Changelog](
 
 ---
 
-## [Unreleased]
+## [3.0.0] — 2026-11-21
 
 ### Changed — UI redesign
 - **New layout** — the sidebar dashboard is replaced by four pages with their own URLs: **Bays** (`/`), **Drives** (`/drives`), **Reports** (`/reports`) and **Search** (`/search`). `/drives/:serial` still opens a drive. Location, selected bay, filters, sort order and report tab are kept in the URL

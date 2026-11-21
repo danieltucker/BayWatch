@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { APP_VERSION } from './shell/AppHeader'
 import { Plus, Trash2, Save, Server, Upload, CheckCircle2, AlertCircle, X, Bell, Sun, Moon, Monitor, Pencil, Download, Settings2, Key, Globe, Copy, RefreshCw, ToggleLeft, ToggleRight, ChevronLeft } from 'lucide-react'
 import {
   getEnclosures, createEnclosure, updateEnclosure, deleteEnclosure,
@@ -347,7 +348,7 @@ export default function SettingsModal({ open, onClose, onUpdate }) {
               })}
             </nav>
             <div className="px-4 py-3" style={{ borderTop: '1px solid var(--wt-border)' }}>
-              <p className="wt-mono text-[10px]" style={{ color: 'var(--wt-text-faint)' }}>BayWatch v2.3.4</p>
+              <p className="wt-mono text-[10px]" style={{ color: 'var(--wt-text-faint)' }}>BayWatch v{APP_VERSION}</p>
             </div>
           </div>
 

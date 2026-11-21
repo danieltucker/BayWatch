@@ -1,6 +1,6 @@
 services:
   baywatch:
-    image: danielgt/baywatch:1.10.0
+    image: danielgt/baywatch:latest
     restart: unless-stopped
     volumes:
       - /dev:/dev

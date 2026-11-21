@@ -5,7 +5,7 @@ import { useShell } from '../../context/ShellContext'
 import { useFleet } from '../../context/FleetContext'
 import { fmtRelative } from '../../lib/format'
 
-export const APP_VERSION = '2.3.4'
+export const APP_VERSION = '3.0.0'
 const REPO_URL = 'https://github.com/danieltucker/BayWatch'
 
 export const NAV = [
